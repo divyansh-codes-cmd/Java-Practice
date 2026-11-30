@@ -18,28 +18,28 @@
  * ============================================================================
  */
 
-// Base Superclass (Parent)
+// This is a parent Class.
 class Animal {
     void eat() {
         System.out.println("This animal eats food.");
     }
 }
 
-// 1. SINGLE INHERITANCE (Dog -> Animal)
+// 1. This is single Inheritance
 class Dog extends Animal {
     void bark() {
         System.out.println("The dog barks.");
     }
 }
 
-// 2. MULTILEVEL INHERITANCE (Puppy -> Dog -> Animal)
+// 2. This is Multilevel Inheritance (Puppy -> Dog -> Animal)
 class Puppy extends Dog {
     void weep() {
         System.out.println("The puppy weeps.");
     }
 }
 
-// 3. HIERARCHICAL INHERITANCE (Cat -> Animal, alongside Dog -> Animal)
+// 3. This is Hierarchical Inheritance.
 class Cat extends Animal {
     void meow() {
         System.out.println("The cat meows.");
@@ -55,8 +55,8 @@ interface Friendly {
     void greet();
 }
 
-// 4. MULTIPLE INHERITANCE (implements Trainable, Friendly)
-// 5. HYBRID INHERITANCE (extends Dog + implements Trainable, Friendly)
+// 4. Multiple Inheritance
+// 5. Hybrid Inheritance 
 class GuideDog extends Dog implements Trainable, Friendly {
     @Override
     public void guide() {
@@ -73,45 +73,45 @@ public class Inheritance {
     public static void main(String[] args) {
         System.out.println("=== 1. Single Inheritance (Dog) ===");
         Dog dog = new Dog();
-        dog.eat();  // From Animal
-        dog.bark(); // From Dog
+        dog.eat(); 
+        dog.bark();
 
         System.out.println("\n=== 2. Multilevel Inheritance (Puppy) ===");
         Puppy puppy = new Puppy();
-        puppy.eat();  // From Animal
-        puppy.bark(); // From Dog
-        puppy.weep(); // From Puppy
+        puppy.eat(); 
+        puppy.bark();
+        puppy.weep();
 
         System.out.println("\n=== 3. Hierarchical Inheritance (Cat) ===");
         Cat cat = new Cat();
-        cat.eat();  // From Animal
-        cat.meow(); // From Cat
+        cat.eat(); 
+        cat.meow();
 
         System.out.println("\n=== 4 & 5. Multiple & Hybrid Inheritance (GuideDog) ===");
         GuideDog guideDog = new GuideDog();
-        guideDog.eat();   // From Animal (via Dog)
-        guideDog.bark();  // From Dog
-        guideDog.guide(); // From Trainable interface
-        guideDog.greet(); // From Friendly interface
+        guideDog.eat();   
+        guideDog.bark(); 
+        guideDog.guide(); 
+        guideDog.greet();
     }
 }
 
 ////////////////----------- OUTPUT --------------/////////////////
 
-// === 1. Single Inheritance (Dog) ===
+// ----- 1. Single Inheritance (Dog) -------
 // This animal eats food.
 // The dog barks.
 
-// === 2. Multilevel Inheritance (Puppy) ===
+// ----- 2. Multilevel Inheritance (Puppy) ------
 // This animal eats food.
 // The dog barks.
 // The puppy weeps.
 
-// === 3. Hierarchical Inheritance (Cat) ===
+// ------- 3. Hierarchical Inheritance (Cat) --------
 // This animal eats food.
 // The cat meows.
 
-// === 4 & 5. Multiple & Hybrid Inheritance (GuideDog) ===
+// -------4 & 5. Multiple & Hybrid Inheritance (GuideDog) ------
 // This animal eats food.
 // The dog barks.
 // GuideDog helps its owner cross the street.
